@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideEZ - Login</title>
+    <link rel="stylesheet" href="rideez.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>RideEZ Login</h1>
+
+        <div class="card login-card">
+            <div class="field">
+                <label>Username</label>
+                <input id="login-user" placeholder="Enter username" />
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="login-pass" type="password" placeholder="Enter password" />
+            </div>
+
+            <button id="btn-login" class="btn">Login</button>
+
+            <p class="login-link">
+                No account? <a href="signup.html">Create one</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btn-login").onclick = () => {
+            let user = document.getElementById("login-user").value.trim();
+            let pass = document.getElementById("login-pass").value.trim();
+
+            let savedUser = localStorage.getItem("rideez_user");
+            let savedPass = localStorage.getItem("rideez_pass");
+
+            if (user === savedUser && pass === savedPass) {
+                window.location.href = "rideez.html";
+            } else {
+                alert("Invalid login.");
+            }
+        };
+    </script>
+</body>
+</html>

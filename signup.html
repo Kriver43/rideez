@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideEZ - Signup</title>
+    <link rel="stylesheet" href="rideez.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>RideEZ Signup</h1>
+
+        <div class="card login-card">
+            <div class="field">
+                <label>Username</label>
+                <input id="signup-user" placeholder="Enter username" />
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="signup-pass" type="password" placeholder="Enter password" />
+            </div>
+
+            <button id="btn-create" class="btn">Create Account</button>
+
+            <p class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btn-create").onclick = () => {
+            let user = document.getElementById("signup-user").value.trim();
+            let pass = document.getElementById("signup-pass").value.trim();
+
+            if (!user || !pass) {
+                alert("Please complete all fields.");
+                return;
+            }
+
+            localStorage.setItem("rideez_user", user);
+            localStorage.setItem("rideez_pass", pass);
+
+            alert("Account created successfully!");
+            window.location.href = "login.html";
+        };
+    </script>
+</body>
+</html>

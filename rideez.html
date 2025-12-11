@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideEZ</title>
+    <link rel="stylesheet" href="rideez.css">
+</head>
+<body>
+    <div class="container">
+
+        <h1>RideEZ</h1>
+
+        <section class="card">
+            <h2>Ride Details</h2>
+
+            <div class="field">
+                <label>Name</label>
+                <input id="reg-name" placeholder="Enter full name" />
+            </div>
+
+            <div class="field">
+                <label>Age</label>
+                <input id="reg-age" type="number" min="1" placeholder="Enter age" />
+            </div>
+
+            <div class="field">
+                <label>Vehicle Type</label>
+                <select id="reg-vehicle">
+                    <option>Modern Bus</option>
+                    <option>Modern Jeep</option>
+                    <option>Old Jeep</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Pickup Location</label>
+                <input id="reg-pickup" placeholder="Enter pickup point" />
+            </div>
+
+            <div class="field">
+                <label>Destination</label>
+                <input id="reg-destination" placeholder="Enter destination" />
+            </div>
+
+            <button id="btn-register" class="btn">Register</button>
+            <button id="btn-edit" class="btn">Edit</button>
+            <button id="btn-delete" class="btn">Delete</button>
+        </section>
+
+        <section class="card">
+            <h2>Members</h2>
+            <table id="members-table">
+                <thead>
+                    <tr>
+                         <th>Name</th>
+                         <th>Age</th>
+                         <th>Vehicle</th>
+                         <th>Pickup</th>
+                         <th>Destination</th>
+                         <th>Discount</th>
+                         <th>Balance</th>
+                        </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Transactions</h2>
+            <table id="tx-table">
+                <thead>
+                    <tr><th>Member</th><th>Action</th><th>Amount</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <input id="selected-index" type="hidden" value="-1">
+    </div>
+
+    <script src="rideez.js"></script>
+</body>
+</html>
